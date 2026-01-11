@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Wiki Quiz Generator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI Wiki Quiz Generator</h1>
+            <p class="subtitle">Transform Wikipedia articles into interactive quizzes</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="generate">Generate Quiz</button>
+            <button class="tab-btn" data-tab="history">Quiz History</button>
+        </nav>
+
+        <div class="tab-content active" id="generate-tab">
+            <div class="input-section card">
+                <label for="wiki-url">Wikipedia URL</label>
+                <input
+                    type="text"
+                    id="wiki-url"
+                    placeholder="https://en.wikipedia.org/wiki/..."
+                    autocomplete="off"
+                >
+                <button id="generate-btn" class="primary-btn">Generate Quiz</button>
+                <div id="loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Generating quiz questions...</p>
+                </div>
+                <div id="error-message" class="error-message hidden"></div>
+            </div>
+
+            <div id="quiz-container" class="hidden">
+                <div class="quiz-header card">
+                    <div class="quiz-info">
+                        <span id="question-counter">Question 1 of 10</span>
+                        <span id="score-display">Score: 0/0</span>
+                    </div>
+                    <div id="difficulty-badge" class="difficulty-badge"></div>
+                </div>
+
+                <div class="question-card card">
+                    <h2 id="question-text"></h2>
+                    <div id="options-container" class="options-container"></div>
+                    <div id="feedback-container" class="feedback-container hidden">
+                        <div id="feedback-message" class="feedback-message"></div>
+                        <div id="explanation" class="explanation"></div>
+                        <button id="next-btn" class="primary-btn">Next Question</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="completion-screen" class="completion-screen card hidden">
+                <div class="completion-icon">🎉</div>
+                <h2>Quiz Completed!</h2>
+                <div class="final-score">
+                    <p>Your Score</p>
+                    <h1 id="final-score-text">0/0</h1>
+                    <p id="score-percentage">0%</p>
+                </div>
+                <button id="new-quiz-btn" class="primary-btn">Generate New Quiz</button>
+            </div>
+        </div>
+
+        <div class="tab-content" id="history-tab">
+            <div class="history-section">
+                <div class="history-header">
+                    <h2>Quiz History</h2>
+                    <button id="refresh-history-btn" class="secondary-btn">Refresh</button>
+                </div>
+                <div id="history-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Loading history...</p>
+                </div>
+                <div id="history-error" class="error-message hidden"></div>
+                <div id="history-container" class="history-container"></div>
+                <div id="history-empty" class="empty-state hidden">
+                    <p>No quiz history yet. Generate your first quiz!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <script src="script.js"></script>
+
+</body>
+</html>
